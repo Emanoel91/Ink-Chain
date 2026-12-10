@@ -101,7 +101,7 @@ line-height: 1.6;
 ">
 This page tracks the <b>circulating supply of stablecoins</b> bridged to / minted on the
 <b>Ink</b> chain — total supply trend, per-token breakdown, peg mechanism, and price
-(depeg) monitoring. Data is sourced live from the <b>DefiLlama</b> free public stablecoins API.
+(depeg) monitoring. 
 </div>
 """,
     unsafe_allow_html=True
