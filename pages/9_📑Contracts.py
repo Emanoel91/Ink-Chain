@@ -114,7 +114,7 @@ st.markdown(
     ">
     This page analyses the <b>smart contracts</b> of the <b>Ink</b> chain: how many contracts are deployed each
     period, how fast the contract base is growing, how bursty deployments are, and how many contracts get
-    <b>verified</b> .
+    <b>verified</b>.
     </div>
     """,
     unsafe_allow_html=True
