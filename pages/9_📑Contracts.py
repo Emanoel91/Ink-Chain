@@ -930,6 +930,20 @@ def users_scatter():
     return fig
 
 
+def section_banner(title: str):
+    """Full-width horizontal banner for a section heading, styled like the KPI cards."""
+    st.markdown(
+        f"""
+<div style="background:linear-gradient(180deg,#f7f2ff 0%,#ece3ff 100%); border:1.5px solid {CARD_COLOR};
+            border-left:6px solid {CARD_COLOR}; border-radius:14px; padding:12px 18px; margin:18px 0 14px 0;
+            box-shadow:0 2px 8px rgba(157,112,255,0.20); width:100%;">
+  <div style="font-size:24px; font-weight:800; color:#1a1a1a;">{title}</div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
+
 def row(left, right):
     c1, c2 = st.columns(2)
     with c1:
@@ -941,7 +955,7 @@ def row(left, right):
 # ============================================================
 # --- Contract Deployments ---
 # ============================================================
-st.subheader("Contract Deployments")
+section_banner("Contract Deployments")
 row(bar_chart("New Contracts", "new", "contracts"),
     area_chart("Cumulative Contracts", "cum", "contracts"))
 row(line_chart("Contract Base Growth Rate (%)", "growth", "% vs previous period"),
@@ -951,7 +965,7 @@ row(spike_chart(), distribution_chart())
 # ============================================================
 # --- Verification ---
 # ============================================================
-st.subheader("Contract Verification")
+section_banner("Contract Verification")
 row(bar_chart("New Verified Contracts", "new_ver", "contracts"),
     area_chart("Cumulative Verified Contracts", "cum_ver", "contracts"))
 row(verified_split_chart(),
@@ -963,7 +977,7 @@ row(line_chart("Verification Rate of All Contracts (%)", "cum_rate", "% of all c
 # --- Deployments vs users ---
 # ============================================================
 if D["active"].notna().any():
-    st.subheader("Deployments vs Users")
+    section_banner("Deployments vs Users")
     pk = view_daily.dropna(subset=["per_k"]) if view_daily is not None else None
     row(line_chart("New Contracts per 1,000 Active Accounts", "per_k", "contracts / 1,000 accounts", df=pk) if pk is not None and not pk.empty else None,
         users_scatter())
