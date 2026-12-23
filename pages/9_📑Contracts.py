@@ -114,7 +114,8 @@ st.markdown(
     ">
     This page analyses the <b>smart contracts</b> of the <b>Ink</b> chain: how many contracts are deployed each
     period, how fast the contract base is growing, how bursty deployments are, and how many contracts get
-    <b>verified</b>.
+    <b>verified</b> (source code published on the explorer). Data comes live from the official Ink block explorer
+    statistics service.
     </div>
     """,
     unsafe_allow_html=True
@@ -831,8 +832,8 @@ def style_layout(fig, title, units=None, legend=False):
     """Title top-left; legend (when shown) centred and pushed down, clear of the title."""
     fig.update_layout(
         title=dict(text=title, x=0.0, xanchor="left", y=0.97, yanchor="top"),
-        height=380 if legend else 340,
-        margin=dict(l=10, r=10, t=100 if legend else 60, b=10),
+        height=380,                                   # same height and top margin for every chart, so left/right charts align
+        margin=dict(l=10, r=10, t=100, b=10),
         yaxis_title=units, xaxis_title=None, hovermode="x unified", plot_bgcolor="white",
         showlegend=legend,
         legend=dict(orientation="h", x=0.5, xanchor="center", y=1.04, yanchor="bottom"),
